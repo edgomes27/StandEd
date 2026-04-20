@@ -1,0 +1,25 @@
+﻿@page
+@model StandEd.Pages.CriarModel
+
+@{
+    ViewData["Title"] = "Adicionar Veículo";
+}
+
+<link rel="stylesheet" href="~/css/style.css" />
+
+<h1>Adicionar Veículo</h1>
+
+<form method="post">
+    <input asp-for="VeiculoForm.Marca" placeholder="Marca" required />
+    <input asp-for="VeiculoForm.Modelo" placeholder="Modelo" required />
+    <input asp-for="VeiculoForm.Ano" placeholder="Ano" required />
+    <input asp-for="VeiculoForm.UltimaInspecao" type="date" required />
+
+    <label>
+        <input asp-for="VeiculoForm.Vendido" />
+        Vendido
+    </label>
+
+    <button type="submit">Guardar</button>
+    <a href="/Index">Voltar</a>
+</form>

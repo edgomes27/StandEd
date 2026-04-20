@@ -1,0 +1,101 @@
+﻿@page
+@model StandEd.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Gestão de Veículos";
+}
+
+<link rel="stylesheet" href="~/css/style.css" />
+
+<div id="topo">
+    <h1>Gestão de Veículos</h1>
+
+    <p>
+        <a href="/Criar">Adicionar Veículo</a>
+    </p>
+
+    <form method="post" style="display:inline;">
+        <button asp-page-handler="Reinicializar" onclick="return confirm('Tem a certeza que deseja reinicializar os veículos?')">
+            (Re)Inicializar BD
+        </button>
+    </form>
+
+    <form method="post" style="display:inline;">
+        <button asp-page-handler="Limpar">Limpar BD</button>
+    </form>
+
+    <h2>Filtros</h2>
+
+    <form method="get">
+        <select asp-for="FMarca">
+            <option value="">Todas as marcas</option>
+            @foreach (var marca in Model.Marcas)
+            {
+                <option value="@marca">@marca</option>
+            }
+        </select>
+
+        <select asp-for="FAno">
+            <option value="">Todos os anos</option>
+            @foreach (var ano in Model.Anos)
+            {
+                <option value="@ano">@ano</option>
+            }
+        </select>
+
+        <select asp-for="FVendido">
+            <option value="">Todos</option>
+            <option value="false">Disponíveis</option>
+            <option value="true">Vendidos</option>
+        </select>
+
+        <button type="submit">Filtrar</button>
+    </form>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Ano</th>
+            <th>Última Inspeção</th>
+            <th>Estado</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model.ListaFiltrada)
+        {
+            <tr>
+                <td>@v.Marca</td>
+                <td>@v.Modelo</td>
+                <td>@v.Ano</td>
+                <td>
+                    @Model.FormatDatePT(v.UltimaInspecao)
+                    <span class="@Model.ClasseInspecao(v.UltimaInspecao)">
+                        (@Model.InspecaoEstado(v.UltimaInspecao))
+                    </span>
+                </td>
+                <td>
+                    @if (v.Vendido)
+                    {
+                        <span class="vendido">Vendido</span>
+                    }
+                    else
+                    {
+                        <span class="ok">Disponível</span>
+                    }
+                </td>
+                <td>
+                    <a href="/Editar?id=@v.Id">Editar</a>
+
+                    <form method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@v.Id" />
+                        <button asp-page-handler="Remover" onclick="return confirm('Remover veículo?')">Remover</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
